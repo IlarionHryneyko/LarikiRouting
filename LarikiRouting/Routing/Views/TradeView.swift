@@ -19,12 +19,13 @@ extension AppDependencies {
     }
 }
 
+@MainActor
 @Observable
 final class TradeViewModel {
     private let dependencies: TradeDependencies
-    private let router: TradeRouter
+    private let router: TradeRouting
     
-    init(dependencies: TradeDependencies, router: TradeRouter) {
+    init(dependencies: TradeDependencies, router: TradeRouting) {
         self.dependencies = dependencies
         self.router = router
         

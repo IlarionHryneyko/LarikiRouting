@@ -7,85 +7,43 @@
 
 import SwiftUI
 
-enum HomeRoute: Hashable {
-    case settings
-}
-
-enum HomeSheet: Sheet {
-    case settingsPopup
-    
-    var id: String {
-        switch self {
-        case .settingsPopup:
-            return "settingsPopup"
-        }
-    }
-}
-    
-protocol HomeRouter {
+protocol HomeRouting: AnyObject {
     func showSettings()
     func presentSettingsPopup()
-    func showTrade()
+    func popToRoot()
 }
 
-extension AppRouter: HomeRouter {
+@MainActor
+@Observable
+final class HomeRouter: HomeRouting, StackRouting {
     
+    enum Route: Hashable {
+        case settings
+    }
+
+    enum Sheet: Hashable, Identifiable {
+        case settingsPopup
+        
+        var id: String {
+            switch self {
+            case .settingsPopup:
+                return "settingsPopup"
+            }
+        }
+    }
+    
+    var path = [Route]()
+    var presentedSheet: Sheet?
+
     func showSettings() {
-        path.append(HomeRoute.settings)
+        path.append(.settings)
     }
-    
-    func presentSettingsPopup() {
-        presentedSheet = HomeSheet.settingsPopup
-    }
-    
-    func showTrade() {
-        path = NavigationPath()
-        selectedTab = .trade
-    }
-    
-}
 
-//final class HomeRouter {
-//    enum Route: Hashable {
-//        case settings
-//    }
-//
-//    var path = NavigationPath()
-//    var presentedSheet: Sheet?
-//
-//    enum Sheet: Identifiable, Hashable {
-//        case settingsPopup
-//
-//        var id: String {
-//            switch self {
-//            case .settingsPopup:
-//                return "settingsPopup"
-//            }
-//        }
-//    }
-//    
-//    func showSettings() {
-//        path.append(Route.settings)
-//    }
-//
-//    func showTrade() {
-//        popToRoot()
-//    }
-//    
-//    func presentSettingsPopup() {
-//        presentedSheet = .settingsPopup
-//    }
-//
-//    func dismissSheet() {
-//        presentedSheet = nil
-//    }
-//
-//    func pop() {
-//        guard !path.isEmpty else { return }
-//        path.removeLast()
-//    }
-//
-//    func popToRoot() {
-//        path = NavigationPath()
-//    }
-//}
+    func presentSettingsPopup() {
+        presentedSheet = .settingsPopup
+    }
+
+    func popToRoot() {
+        path = []
+    }
+}

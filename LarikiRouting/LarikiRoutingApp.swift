@@ -11,7 +11,7 @@ import SwiftUI
 struct LarikiRoutingApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppRouterView(appDependencies: <#T##AppDependencies#>, )
         }
     }
 }

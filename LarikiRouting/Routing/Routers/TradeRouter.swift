@@ -7,31 +7,26 @@
 
 import SwiftUI
 
+protocol TradeRouting: AnyObject {
+    func showInstrument()
+    func popToRoot()
+}
+
+@MainActor
 @Observable
-final class TradeRouter {
+final class TradeRouter: TradeRouting, StackRouting {
+    
     enum Route: Hashable {
         case instrument
     }
-
-    var path = NavigationPath()
-    var presentedSheet: Sheet?
-
-    enum Sheet: Identifiable, Hashable {
-        var id: String {
-           ""
-        }
-    }
     
-    func showInstrument() {
-        path.append(Route.instrument)
-    }
+    var path = [Route]()
 
-    func pop() {
-        guard !path.isEmpty else { return }
-        path.removeLast()
+    func showInstrument() {
+        path.append(.instrument)
     }
 
     func popToRoot() {
-        path = NavigationPath()
+        path = []
     }
 }

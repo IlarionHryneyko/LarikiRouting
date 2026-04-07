@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct HomeCoordinatorView: View {
-    @Bindable var router: AppRouter
+    @Bindable var router: HomeRouter
+    let appRouter: AppRouter
     let dependencies: AppDependencies
     
     var body: some View {
@@ -19,13 +20,16 @@ struct HomeCoordinatorView: View {
                     router: router
                 )
             )
-            .navigationDestination(for: HomeRoute.self) { route in
+            .navigationDestination(for: HomeRouter.Route.self) { route in
                 switch route {
                 case .settings:
                     SettingsView(
                         viewModel: SettingsViewModel(
                             dependencies: dependencies.settingsDependencies,
-                            router: router
+                            router: SettingsRouter(
+                                homeRouter: router,
+                                appRouter: appRouter
+                            )
                         )
                     )
 

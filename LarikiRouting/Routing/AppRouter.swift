@@ -7,10 +7,11 @@
 
 import SwiftUI
 
-protocol Sheet: Hashable, Identifiable {
-    
+protocol AppRouting: AnyObject {
+    func switchTab(to tab: AppRouter.Tab, resetCurrentTab: Bool)
 }
 
+@MainActor
 @Observable
 final class AppRouter {
     enum Flow {
@@ -20,36 +21,51 @@ final class AppRouter {
 
     enum Tab: Hashable {
         case home
-        case markets
+//        case markets
         case trade
-        case wallet
-        case profile
+//        case wallet
+//        case profile
     }
     
-        var path = NavigationPath()
-    var presentedSheet: (any Sheet)?
-
-
     var flow: Flow = .main
     var selectedTab: Tab = .home
-
-    let authRouter = AuthRouter()
     
-//    let homeRouter = HomeRouter()
-    
+    let homeRouter = HomeRouter()
     let tradeRouter = TradeRouter()
 
     func handleAuthState(isAuthenticated: Bool) {
         flow = isAuthenticated ? .main : .auth
     }
 
-    func openTradeTab() {
-        selectedTab = .trade
+    func switchTab(to tab: Tab, resetCurrentTab: Bool = false) {
+        if resetCurrentTab {
+            router(for: selectedTab).popToRoot()
+        }
+
+        selectedTab = tab
     }
+    
+    private func router(for tab: Tab) -> any StackRouting {
+        switch tab {
+        case .home: homeRouter
+        case .trade: tradeRouter
+//        case .markets: marketsRouter
+//        case .wallet: walletRouter
+//        case .profile: profileRouter
+        }
+    }
+
+   
 }
 
+protocol StackRouting: AnyObject {
+    func popToRoot()
+}
+
+extension AppRouter: AppRouting {}
+
 #Preview {
-    var dependencies = AppDependencies()
+    let dependencies = AppDependencies()
     
     AppRouterView(appDependencies: dependencies)
 }

@@ -19,12 +19,33 @@ extension AppDependencies {
     }
 }
 
+protocol SettingsRouting: AnyObject {
+    func showTrade()
+}
+
+@MainActor
+final class SettingsRouter: SettingsRouting {
+    private let homeRouter: HomeRouter
+    private let appRouter: AppRouter
+
+    init(homeRouter: HomeRouter, appRouter: AppRouter) {
+        self.homeRouter = homeRouter
+        self.appRouter = appRouter
+    }
+
+    func showTrade() {
+        homeRouter.popToRoot()
+        appRouter.switchTab(to: .trade)
+    }
+}
+
+@MainActor
 @Observable
 final class SettingsViewModel {
     private let dependencies: SettingsDependencies
-    private let router: HomeRouter
+    private let router: SettingsRouting
     
-    init(dependencies: SettingsDependencies, router: HomeRouter) {
+    init(dependencies: SettingsDependencies, router: SettingsRouting) {
         self.dependencies = dependencies
         self.router = router
         

@@ -14,7 +14,8 @@ struct MainTabCoordinatorView: View {
     var body: some View {
         TabView(selection: $appRouter.selectedTab) {
             HomeCoordinatorView(
-                router: appRouter,
+                router: appRouter.homeRouter,
+                appRouter: appRouter,
                 dependencies: dependencies
             )
             .tabItem { Label("Home", systemImage: "house") }

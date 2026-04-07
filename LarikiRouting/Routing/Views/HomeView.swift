@@ -19,12 +19,13 @@ extension AppDependencies {
     }
 }
 
+@MainActor
 @Observable
 final class HomeViewModel {
     private let dependencies: HomeDependencies
-    private let router: HomeRouter
+    private let router: HomeRouting
     
-    init(dependencies: HomeDependencies, router: HomeRouter) {
+    init(dependencies: HomeDependencies, router: HomeRouting) {
         self.dependencies = dependencies
         self.router = router
         
